@@ -1,0 +1,551 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Liquid Glass Design System - White & Aesthetic Blue with Noise Texture */
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    /* Liquid Glass Colors */
+    --glass-white: 0 0% 100%;
+    --glass-blue: 217 91% 60%;
+    --glass-cyan: 199 89% 48%;
+    --glass-light-blue: 210 100% 96%;
+    
+    /* Gradient colors */
+    --gradient-start: 217 91% 60%;
+    --gradient-mid: 199 89% 48%;
+    --gradient-end: 186 100% 42%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 65%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 199 89% 55%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 65%;
+    
+    --glass-white: 222 47% 11%;
+    --glass-blue: 217 91% 65%;
+    --glass-cyan: 199 89% 55%;
+    --glass-light-blue: 217 33% 17%;
+
+    --gradient-start: 217 91% 65%;
+    --gradient-mid: 199 89% 55%;
+    --gradient-end: 186 100% 50%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 65%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 217 91% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  /* ========================================
+     LIQUID GLASS EFFECTS
+     ======================================== */
+  
+  /* Basic liquid glass */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+      0 8px 32px rgba(59, 130, 246, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Strong liquid glass for cards */
+  .liquid-glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+      0 20px 60px rgba(59, 130, 246, 0.1),
+      0 8px 25px rgba(59, 130, 246, 0.08),
+      inset 0 2px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Subtle liquid glass for buttons/inputs */
+  .liquid-glass-subtle {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+      0 4px 16px rgba(59, 130, 246, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  /* Blue tinted glass */
+  .liquid-glass-blue {
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.1) 0%,
+      rgba(6, 182, 212, 0.08) 50%,
+      rgba(59, 130, 246, 0.12) 100%
+    );
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow: 
+      0 20px 60px rgba(59, 130, 246, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(59, 130, 246, 0.1);
+  }
+
+  /* Dark mode liquid glass adjustments */
+  .dark .liquid-glass {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .dark .liquid-glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(30, 41, 59, 0.7) 0%,
+      rgba(30, 41, 59, 0.5) 50%,
+      rgba(30, 41, 59, 0.6) 100%
+    );
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .dark .liquid-glass-subtle {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .dark .liquid-glass-blue {
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.15) 0%,
+      rgba(6, 182, 212, 0.1) 50%,
+      rgba(59, 130, 246, 0.18) 100%
+    );
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  /* ========================================
+     NOISE TEXTURE OVERLAY
+     ======================================== */
+  
+  .noise {
+    position: relative;
+  }
+
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  .noise-strong::before {
+    opacity: 0.06;
+  }
+
+  .noise-subtle::before {
+    opacity: 0.02;
+  }
+
+  /* ========================================
+     GRADIENT BACKGROUNDS
+     ======================================== */
+  
+  .gradient-mesh-blue {
+    background: 
+      radial-gradient(at 0% 0%, hsl(217 91% 60% / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsl(199 89% 48% / 0.12) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsl(186 100% 42% / 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(217 91% 60% / 0.12) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, hsl(199 89% 48% / 0.05) 0px, transparent 70%),
+      hsl(var(--background));
+  }
+
+  .gradient-aurora {
+    background: 
+      linear-gradient(135deg, 
+        hsl(210 100% 96%) 0%, 
+        hsl(199 89% 95%) 25%, 
+        hsl(217 91% 96%) 50%, 
+        hsl(186 100% 94%) 75%, 
+        hsl(210 100% 96%) 100%
+      );
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-mid)) 50%, hsl(var(--gradient-end)) 100%);
+  }
+
+  .gradient-primary-soft {
+    background: linear-gradient(135deg, hsl(217 91% 60% / 0.9) 0%, hsl(199 89% 48% / 0.85) 100%);
+  }
+
+  /* ========================================
+     TEXT EFFECTS
+     ======================================== */
+  
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(217 91% 50%) 0%, hsl(199 89% 40%) 50%, hsl(186 100% 35%) 100%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-mid)) 100%);
+  }
+
+  /* ========================================
+     BUTTON STYLES
+     ======================================== */
+  
+  .btn-liquid {
+    @apply relative overflow-hidden;
+    background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(199 89% 48%) 100%);
+    box-shadow: 
+      0 4px 20px hsl(217 91% 60% / 0.3),
+      0 2px 8px hsl(199 89% 48% / 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn-liquid:hover {
+    box-shadow: 
+      0 8px 30px hsl(217 91% 60% / 0.4),
+      0 4px 12px hsl(199 89% 48% / 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-liquid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-liquid:hover::after {
+    opacity: 1;
+  }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+    transform: translateY(-1px);
+  }
+
+  /* ========================================
+     HOVER EFFECTS
+     ======================================== */
+  
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+      0 20px 40px rgba(59, 130, 246, 0.15),
+      0 8px 16px rgba(59, 130, 246, 0.1);
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: 
+      0 0 40px hsl(217 91% 60% / 0.2),
+      0 0 80px hsl(199 89% 48% / 0.1);
+  }
+
+  .hover-shine {
+    @apply relative overflow-hidden;
+  }
+
+  .hover-shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .hover-shine:hover::before {
+    left: 100%;
+  }
+
+  /* ========================================
+     ANIMATIONS
+     ======================================== */
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+  
+  .animate-pulse-soft {
+    animation: pulse-soft 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes blob {
+    0%, 100% { 
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    50% { 
+      border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+  }
+
+  .animate-blob {
+    animation: blob 8s ease-in-out infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    50% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(0.8); opacity: 0.8; }
+  }
+  
+  .animate-pulse-ring {
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+
+  /* ========================================
+     DECORATIVE ELEMENTS
+     ======================================== */
+  
+  .orb-blue {
+    background: radial-gradient(circle, hsl(217 91% 60% / 0.4) 0%, hsl(199 89% 48% / 0.2) 50%, transparent 70%);
+    filter: blur(40px);
+  }
+
+  .orb-cyan {
+    background: radial-gradient(circle, hsl(199 89% 48% / 0.4) 0%, hsl(186 100% 42% / 0.2) 50%, transparent 70%);
+    filter: blur(40px);
+  }
+
+  .ring-glow {
+    box-shadow: 
+      0 0 0 1px hsl(217 91% 60% / 0.3),
+      0 0 20px hsl(217 91% 60% / 0.2),
+      inset 0 0 20px hsl(217 91% 60% / 0.1);
+  }
+
+  /* ========================================
+     INPUTS
+     ======================================== */
+  
+  .input-liquid {
+    @apply bg-white/60 dark:bg-white/5 backdrop-blur-sm border-white/50 dark:border-white/10;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.02),
+      0 1px 2px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .input-liquid:focus {
+    @apply border-primary/50 ring-2 ring-primary/20;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.02),
+      0 0 0 4px hsl(217 91% 60% / 0.1),
+      0 4px 12px hsl(217 91% 60% / 0.1);
+  }
+
+  /* ========================================
+     SCROLLBAR
+     ======================================== */
+  
+  .scrollbar-liquid::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .scrollbar-liquid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  
+  .scrollbar-liquid::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, hsl(217 91% 60% / 0.3), hsl(199 89% 48% / 0.3));
+    border-radius: 4px;
+  }
+  
+  .scrollbar-liquid::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, hsl(217 91% 60% / 0.5), hsl(199 89% 48% / 0.5));
+  }
+
+  /* ========================================
+     LEGACY COMPATIBILITY
+     ======================================== */
+  
+  /* Keep old class names working */
+  .glass {
+    @apply liquid-glass;
+  }
+  
+  .glass-card {
+    @apply liquid-glass-card;
+  }
+
+  .gradient-mesh {
+    @apply gradient-mesh-blue;
+  }
+}
